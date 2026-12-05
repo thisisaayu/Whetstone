@@ -21,4 +21,4 @@ Whetstone gives me five rounds by default. The [CLI guide](docs/cli.md) has the 
 
 ## project notes
 
-I keep the running record of decisions and changes in the [work log](docs/WORK_LOG.md). I’ve also put a copy-ready [discussion welcome](docs/discussion-welcome.md) here.
+I keep the running record of decisions and changes in the [work log](docs/WORK_LOG.md).
