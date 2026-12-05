@@ -1,28 +1,40 @@
 # whetstone
 
-I’m building Whetstone to turn code I already have into short practice drills. It changes one comparison or boolean at a time, then asks me to find the line.
+Whetstone turns existing Python code into short practice drills. In each round, it changes one comparison or boolean and asks the player to find the line.
 
-It runs in the terminal on Python files, keeps my results locally, and never runs the code I give it.
+It runs in the terminal, saves results locally, and never runs or edits the original code.
+
 ## release
 
 Whetstone Alpha-0.1 was released on December 5, 2026.
 
+## install from the script
+
+Whetstone requires Python 3.10 or newer. Clone the repository and run the installer:
+
+```sh
+git clone <whetstone-repository-url>
+cd Whetstone
+./scripts/install.sh
+```
+
+Replace `<whetstone-repository-url>` with the public repository address once it’s available. The installer links the `whetstone` command to this project instead of installing a separate copy. The [install guide](docs/install.md) covers setup, updates, and removal.
 
 ## get started
 
 ```sh
-python -m pip install -e .
+./scripts/install.sh
 whetstone path/to/file.py
 ```
 
-I can also point it at a folder:
+The command also accepts a folder:
 
 ```sh
 whetstone path/to/project
 ```
 
-Whetstone gives me five rounds by default. The [CLI guide](docs/cli.md) has the commands and options. The [app guide](docs/app.md) explains how it’s put together and what I still need to build.
+Whetstone gives five rounds by default. The [CLI guide](docs/cli.md) covers commands, and the [app guide](docs/app.md) describes the implementation and planned work.
 
 ## project notes
 
-I keep the running record of decisions and changes in the [work log](docs/WORK_LOG.md).
+The [work log](docs/WORK_LOG.md) records project decisions and changes.

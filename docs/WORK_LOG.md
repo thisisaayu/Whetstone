@@ -1,12 +1,12 @@
 # whetstone work log
 
-I use this page to keep track of what I’ve decided, built, and still need to do. I update it whenever I work on Whetstone, so I can see where the project stands without digging through the code.
+I use this page to keep track of what I’ve decided, what I’ve built, and what I still need to do. I update it whenever I work on Whetstone, so I can see where the project stands without digging through the code.
 
 ## where I am now
 
-I released Whetstone Alpha-0.1 on December 5, 2026. It’s an early Python terminal app. I can point it at a `.py` file or folder and get up to five rounds of planted changes. Whetstone asks me to spot each changed line, shows the original and changed code, and saves my score locally if I leave history on.
+I released Whetstone Alpha-0.1 on December 5, 2026. It’s an early Python terminal app. You can point it at a `.py` file or folder and get up to five rounds of planted changes. Whetstone asks you to spot each changed line, then shows you the original and changed code. It saves your score locally unless you turn history off.
 
-This is a start, not a finished app. I haven’t run it or its tests yet. There’s no desktop app or website.
+I’m at the beginning, and Whetstone isn’t finished. I haven’t run it or its tests yet, and I haven’t made a desktop app or website.
 
 ## the idea
 
@@ -29,51 +29,56 @@ I’m starting with planted changes in Python files in the terminal. My original
 
 ## references I looked at
 
-- Dribbble code editor and code learning screens.
-- Mobbin and Refero for real product screens and interaction patterns.
-- Exercism for coding practice flow.
-- Awwwards for complete website examples.
-I’m using these for reference, not copying their designs. The checklist and visual direction are in [the app guide](app.md).
+- I looked at Dribbble code editor and code learning screens.
+- I looked at Mobbin and Refero for real product screens and interaction patterns.
+- I looked at Exercism for coding practice flow.
+- I looked at Awwwards for complete website examples.
+
+I’m using these for reference, not copying their designs. I keep the checklist and visual direction in [the app guide](app.md).
 
 ## what I’ve built
 
 ### first terminal version
 
-- Set up a Python 3.10+ package with no runtime dependencies.
-- Added `whetstone path/to/file.py` and `python -m whetstone` as ways to start it.
-- Added single-token changes for `==`, `!=`, `<`, `<=`, `>`, `>=`, `True`, and `False`.
-- Used Python’s tokenizer so matching text in strings and comments stays untouched.
-- Added line-number scoring and a local SQLite history.
-- Added `--no-history` and `whetstone history`.
+- I set up a Python 3.10+ package with no runtime dependencies.
+- I added `whetstone path/to/file.py` and `python -m whetstone` as ways to start it.
+- I added single-token changes for `==`, `!=`, `<`, `<=`, `>`, `>=`, `True`, and `False`.
+- I used Python’s tokenizer so matching text in strings and comments stays untouched.
+- I added line-number scoring and a local SQLite history.
+- I added `--no-history` and `whetstone history`.
 
 ### terminal improvements
 
-- Reformatted the CLI code and kept its names and docstring direct.
-- Added folder input. Whetstone skips common build and cache folders and picks usable Python files at random.
-- Changed one target line per round, with five rounds by default and `--rounds` to choose another count.
-- Made invalid line-number input ask again. Each finished round is saved, then Whetstone shows a session score and time.
-- Made the history screen show a short error if its database can’t be read.
+- I reformatted the CLI code and kept its names and docstring direct.
+- I added folder input. Whetstone skips common build and cache folders, then picks usable Python files at random.
+- I set each round to change one target line, with five rounds by default. I can use `--rounds` to choose another count.
+- I made invalid line-number input ask again. Whetstone saves each finished round, then shows me a session score and time.
+- I made the history screen show a short error if it can’t read the database.
 
-### documentation
+### install scripts
 
-- Kept `README.md` short, as the project starting point.
-- Put terminal commands in [cli.md](cli.md).
-- Put the app purpose, implementation, and open work in [app.md](app.md).
-- Kept this file as the running work log.
-- Rewrote the docs in first person, as if I’m writing them myself.
-- Removed third-person references and rewrote the README, CLI guide, app guide, and this log to use my voice throughout.
+- I added `scripts/install.sh`, `scripts/uninstall.sh`, and `scripts/update.sh`.
+- I added `bin/whetstone`, a small launcher that runs the code from this project directly.
+- I set the install script to put a link in `~/.local/bin` (or `$XDG_BIN_HOME`) and check for Python 3.10 or newer.
+- My code edits take effect the next time I launch the command. The update script refreshes the command link; it doesn’t download code.
+- I added [install.md](install.md) and updated the README, CLI guide, and app guide to explain setup, updates, and removal.
+- I haven’t run the install script here because it writes the command link outside the project folder.
+- I added a README walkthrough for cloning the published project and running the installer.
+- I explained that the install script needs to ship with `bin/whetstone` and `src`; it can’t install Whetstone by itself.
+- I left a repository URL placeholder in the walkthrough until I have a public repository address.
+- I expanded the install guide with the clone, install, code update, link refresh, and uninstall steps.
 
 ### December 5, 2026: Alpha-0.1 released
 
-- Released Whetstone Alpha-0.1.
-- Updated the README and this work log with the release date.
-- Added a release heading near the top of the README so the date is easy to spot.
+- I released Whetstone Alpha-0.1.
+- I updated the README and this work log with the release date.
+- I added a release heading near the top of the README so the date is easy to spot.
 
 ## how a round works
 
 Whetstone finds supported tokens and groups them by line. It picks at most one change from each line in a session, prints a changed copy of the file with line numbers, then compares my answer with the line it changed. It shows me the original and changed line afterward.
 
-Here are the changes it can make today:
+These are the changes Whetstone can make today:
 
 | Original | Changed to |
 | --- | --- |
@@ -89,21 +94,29 @@ Here are the changes it can make today:
 ## what’s still missing
 
 - Whetstone picks a file at random when I give it a folder. I can’t choose from a file list yet.
-- The changes are picked by token, not by whether they make sense in context.
-- The grader checks the line I named. It doesn’t check whether I can fix the code or whether the fix passes my tests.
-- I don’t have a clear view of the kinds of changes I tend to miss.
-- There’s no editor integration, desktop app, or writing drill yet.
-- I haven’t run the app or tests.
+- Whetstone picks changes by token, not by whether they make sense in context.
+- The grader checks whether I named the right line. It doesn’t check whether I can fix the code or whether the fix passes my tests.
+- I don’t yet have a clear view of the kinds of changes I tend to miss.
+- I haven’t added editor integration, a desktop app, or writing drills.
+- I haven’t run the app or its tests.
 
 ## what I want to work on next
 
-- Choose a file from a folder instead of getting one at random.
-- Make planted changes more meaningful in context.
-- Let me enter a fix and use the file’s tests to grade it.
-- Track the kinds of changes I catch and miss.
-- Consider the desktop app after the terminal practice loop is solid.
-- Add writing drills and output prediction later.
+- I want to choose a file from a folder instead of getting one at random.
+- I want planted changes to make more sense in context.
+- I want to enter a fix and use the file’s tests to grade it.
+- I want to track the kinds of changes I catch and miss.
+- I’ll consider a desktop app after the terminal practice loop feels solid.
+- I want to add writing drills and output prediction later.
 
-## keeping this current
+### documentation
 
-Whenever I work on Whetstone, I add a dated note here with what changed and what I checked. I update the README when setup or commands change, and the CLI or app guide when their behavior or design changes.
+- I kept `README.md` short, as the project starting point.
+- I put terminal commands in [cli.md](cli.md).
+- I put the app purpose, implementation, and open work in [app.md](app.md).
+- I use this file as the running work log..
+
+### documentation updates
+
+- On December 5, 2026, I added an installation script walkthrough to the README.
+- I expanded the install guide with the steps for cloning the project, installing Whetstone, getting code updates, and uninstalling it.

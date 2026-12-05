@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+source_path=$0
+while [ -L "$source_path" ]; do
+    source_dir=$(CDPATH= cd "$(dirname "$source_path")" && pwd)
+    link_path=$(readlink "$source_path")
+    case "$link_path" in
+        /*) source_path=$link_path ;;
+        *) source_path=$source_dir/$link_path ;;
+    esac
+done
+
+script_dir=$(CDPATH= cd "$(dirname "$source_path")" && pwd)
+project_dir=$(CDPATH= cd "$script_dir/.." && pwd)
+python=${WHETSTONE_PYTHON:-python3}
+
+if ! command -v "$python" >/dev/null 2>&1; then
+    printf 'whetstone needs Python 3.10 or newer.\n' >&2
+    exit 1
+fi
+if ! "$python" -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then
+    printf 'whetstone needs Python 3.10 or newer.\n' >&2
+    exit 1
+fi
+
+PYTHONPATH=$project_dir/src${PYTHONPATH:+:$PYTHONPATH}
+export PYTHONPATH
+exec "$python" -m whetstone "$@"
