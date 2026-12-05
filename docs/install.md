@@ -10,14 +10,14 @@ Use this page to install, update, and remove the terminal command.
 
 ## install
 
-Once you have the public repository address, clone the project and move into its folder:
+Clone the project and move into its folder:
 
 ```sh
-git clone <whetstone-repository-url>
+git clone https://github.com/thisisaayu/Whetstone.git
 cd Whetstone
 ```
 
-Replace `<whetstone-repository-url>` with the public address when it’s ready. The installer needs to ship with the rest of the project because `install.sh` links to `bin/whetstone`, and that launcher runs the Python code in `src`. The installer alone isn’t enough to install Whetstone.
+The installer needs to ship with the rest of the project because `install.sh` links to `bin/whetstone`, and that launcher runs the Python code in `src`. The installer alone isn’t enough to install Whetstone.
 
 From the project folder, run:
 
