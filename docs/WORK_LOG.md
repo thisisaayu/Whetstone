@@ -64,6 +64,7 @@ I’m using these for reference, not copying their designs. The checklist and vi
 - Kept this file as the running work log.
 - Rewrote the docs in first person, as if I’m writing them myself.
 - Removed third-person references and rewrote the README, CLI guide, app guide, and this log to use my voice throughout.
+- Added a copy-ready welcome message for Whetstone’s discussion page at [discussion-welcome.md](discussion-welcome.md), and linked it from the README.
 
 ## how a round works
 
