@@ -1,12 +1,12 @@
 # whetstone
 
+I’m building Whetstone to turn code I already have into short practice drills. It changes one comparison or boolean at a time, then asks me to find the line.
+
+It runs in the terminal on Python files, keeps my results locally, and never runs the code I give it.
 ## release
 
 Whetstone Alpha-0.1 was released on December 5, 2026.
 
-I’m building Whetstone to turn code I already have into short practice drills. It changes one comparison or boolean at a time, then asks me to find the line.
-
-It runs in the terminal on Python files, keeps my results locally, and never runs the code I give it.
 
 ## get started
 
