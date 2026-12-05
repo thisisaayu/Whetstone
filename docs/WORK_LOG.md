@@ -33,8 +33,6 @@ I’m starting with planted changes in Python files in the terminal. My original
 - Mobbin and Refero for real product screens and interaction patterns.
 - Exercism for coding practice flow.
 - Awwwards for complete website examples.
-- The TeneX article about signs of generic web design. The Dizains Web link I shared wouldn’t open for me during the review.
-
 I’m using these for reference, not copying their designs. The checklist and visual direction are in [the app guide](app.md).
 
 ## what I’ve built
