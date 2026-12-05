@@ -4,7 +4,7 @@ This is the running record of what’s been done on Whetstone. I’ll add to it 
 
 ## current state
 
-Whetstone is an early Python terminal drill. It takes a `.py` file or folder, changes one supported comparison or boolean literal, asks you to spot the changed line, then shows the result. For a folder, it picks a usable file at random and skips common build and cache folders. It never executes the file. Results can be saved locally in SQLite.
+Whetstone is an early Python terminal app. It takes a `.py` file or folder, makes a short session from supported comparison and boolean changes, asks you to spot each changed line, then shows the result. For a folder, it picks usable files at random and skips common build and cache folders. It never executes the file. Results can be saved locally in SQLite.
 
 There is no website or desktop app yet. The workspace started empty, so this pass created the project from scratch. The folder is not a Git repository.
 
@@ -49,6 +49,16 @@ There is no website or desktop app yet. The workspace started empty, so this pas
 - Updated the README to explain file and folder input and corrected the current-limits section.
 - The app has not been run, and no tests have been run.
 
+### 2026-12-05 practice session and docs split
+
+- Reworked the terminal flow into a session of five rounds by default, with `--rounds` to choose another count.
+- Each round changes a different line in the session. Folder sessions can draw from more than one file.
+- Invalid line-number input now asks again instead of ending the round.
+- The session saves each completed round and gives a final score and time.
+- Split the project docs: `docs/cli.md` covers commands and terminal behavior, `docs/app.md` covers purpose and implementation, and `docs/WORK_LOG.md` keeps the dated history.
+- Shortened the README so it points to the right guide instead of repeating all the details.
+- The app has not been run, and no tests have been run.
+
 ### 2026-12-05 documentation update
 
 - Rewrote `README.md` with install steps, drill instructions, history behavior, project files, and current limits.
@@ -72,14 +82,15 @@ Whetstone picks one occurrence of one of these tokens at random:
 | `True` | `False` |
 | `False` | `True` |
 
-It then asks for a line number. A correct line is counted as caught. It reports the original and changed line after the answer. It does not yet check whether the mutation makes sense in context or whether the user's proposed fix passes tests.
+One line is used at most once in a session. A correct line is counted as caught. Whetstone reports the original and changed line after the answer. It does not yet check whether the mutation makes sense in context or whether the user's proposed fix passes tests.
 
 ## things to keep in mind
 
 - Only `.py` files are supported.
 - A file needs at least one supported token to make a drill. Folder input skips files that cannot be read or do not contain one.
 - Folder input chooses a usable file at random; it does not yet let you pick one from a list.
-- Each command starts one round. A multi-round session is not built yet.
+- A session uses each target line once. The same kind of change may still appear more than once.
+- A session has five rounds by default, or fewer if it runs out of usable lines.
 - Scoring is currently about spotting the line, not repairing the code.
 - Only the latest 12 attempts are shown, though the overall caught count includes all saved attempts.
 - History stores a file's base name, not its full path or contents.
