@@ -4,6 +4,8 @@ Whetstone turns existing Python code into short practice drills. In each round, 
 
 It runs in the terminal, saves results locally, and never runs or edits the original code.
 
+The source code is public on [GitHub](https://github.com/thisisaayu/Whetstone).
+
 ## release
 
 Whetstone Alpha-0.1 was released on December 5, 2026.
@@ -13,12 +15,12 @@ Whetstone Alpha-0.1 was released on December 5, 2026.
 Whetstone requires Python 3.10 or newer. Clone the repository and run the installer:
 
 ```sh
-git clone <whetstone-repository-url>
+git clone https://github.com/thisisaayu/Whetstone.git
 cd Whetstone
 ./scripts/install.sh
 ```
 
-Replace `<whetstone-repository-url>` with the public repository address once it’s available. The installer links the `whetstone` command to this project instead of installing a separate copy. The [install guide](docs/install.md) covers setup, updates, and removal.
+The installer links the `whetstone` command to this project instead of installing a separate copy. The [install guide](docs/install.md) covers setup, updates, and removal.
 
 ## get started
 
@@ -34,6 +36,10 @@ whetstone path/to/project
 ```
 
 Whetstone gives five rounds by default. The [CLI guide](docs/cli.md) covers commands, and the [app guide](docs/app.md) describes the implementation and planned work.
+
+## in use
+
+![Whetstone terminal session showing a one-round Python bug-spotting drill](docs/images/whetstone-terminal.png)
 
 ## project notes
 
