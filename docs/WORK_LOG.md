@@ -59,6 +59,12 @@ There is no website or desktop app yet. The workspace started empty, so this pas
 - Shortened the README so it points to the right guide instead of repeating all the details.
 - The app has not been run, and no tests have been run.
 
+### 2026-12-05 docs organization
+
+- Put the terminal guide, app overview, and work history in separate files under `docs/`.
+- Kept the README as a short project entry point with links to those guides.
+- The user asked for this split so each page has one job.
+
 ### 2026-12-05 documentation update
 
 - Rewrote `README.md` with install steps, drill instructions, history behavior, project files, and current limits.
@@ -101,7 +107,7 @@ One line is used at most once in a session. A correct line is counted as caught.
 These are ideas, not work that has already been done:
 
 - Add more careful mutation types, such as swapped function arguments, while making sure each drill has a clear answer.
-- Let someone choose a file from the folder and play several rounds in one session.
+- Let someone choose a file from a folder instead of picking one at random.
 - Let the user enter a fix and use the file’s own tests to grade it.
 - Build a separate desktop app after the terminal version’s practice loop feels right.
 - Add writing drills later, with rules that can explain exactly what was changed.
