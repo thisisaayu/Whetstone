@@ -1,42 +1,42 @@
 # using whetstone
 
-This page covers the terminal commands and what happens when you run them.
+This page is how I install and use Whetstone from the terminal.
 
 ## install
 
-From the project folder:
+From the project folder, I run:
 
 ```sh
 python -m pip install -e .
 ```
 
-This installs the `whetstone` command. You can also start it with `python -m whetstone`.
+That installs the `whetstone` command. I can also start it with `python -m whetstone`.
 
 ## start a session
 
-Use a Python file:
+I can give Whetstone a Python file:
 
 ```sh
 whetstone path/to/file.py
 ```
 
-Or point it at a folder:
+Or I can point it at a folder:
 
 ```sh
 whetstone path/to/project
 ```
 
-For a folder, Whetstone scans for Python files, skips common build and cache folders, and chooses a usable file for each round. It picks at most one change from each line in a session.
+When I pass a folder, Whetstone looks through it for Python files, skips common build and cache folders, and picks a usable file for each round. It uses each target line at most once in a session.
 
-Whetstone gives you five rounds by default. Set a different number with `--rounds`:
+I get five rounds by default. To change that, I use `--rounds`:
 
 ```sh
 whetstone path/to/project --rounds 10
 ```
 
-If there are fewer usable lines than the number you asked for, it uses what it found. Enter the changed line number. Enter `q` to stop early. A wrong answer shows the line that changed and the original and changed code.
+If there are fewer usable lines than I asked for, Whetstone uses what it found. I enter the line number I think changed. I can enter `q` to stop early. After each answer, Whetstone shows the original and changed line.
 
-To play without saving results:
+To play without saving my results, I use:
 
 ```sh
 whetstone path/to/file.py --no-history
@@ -57,19 +57,19 @@ Whetstone picks one token per round from this list:
 | `True` | `False` |
 | `False` | `True` |
 
-It reads Python tokens, so matching text inside strings and comments is left alone. It does not run or edit the original file.
+It reads Python tokens, so it leaves matching text inside strings and comments alone. It doesn’t run or edit my original file.
 
 ## history
 
-Each finished round saves the date, file name, time taken, and whether you caught the change. The source code is not saved.
+After each finished round, Whetstone saves the date, file name, time taken, and whether I caught the change. It doesn’t save my source code.
 
-Show recent rounds with:
+I can see recent rounds with:
 
 ```sh
 whetstone history
 ```
 
-The history screen shows up to 12 recent rounds and the overall caught count. The database is stored at `$XDG_DATA_HOME/whetstone/history.sqlite3`, or `~/.local/share/whetstone/history.sqlite3` if `XDG_DATA_HOME` is not set.
+The history screen shows up to 12 recent rounds and my overall caught count. The database is stored at `$XDG_DATA_HOME/whetstone/history.sqlite3`, or `~/.local/share/whetstone/history.sqlite3` if `XDG_DATA_HOME` is not set.
 
 ## other commands
 
@@ -80,8 +80,8 @@ whetstone --version
 
 ## current limits
 
-- Only Python files are supported.
+- Whetstone only works with Python files.
 - A file needs at least one supported token to appear in a session.
-- A session will not repeat a target line, but the same kind of change can appear in another round.
-- Scoring checks whether you named the changed line. It does not check a fix or run the file’s test suite.
-- Folder scanning skips common generated folders, but does not have a file picker or include/exclude options yet.
+- A session won’t repeat a target line, but the same kind of change can appear more than once.
+- Scoring checks whether I named the changed line. It doesn’t check my fix or run the file’s test suite.
+- When I pass a folder, Whetstone picks files at random. I can’t choose a file from a list or set include and exclude rules yet.

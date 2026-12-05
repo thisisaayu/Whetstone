@@ -1,8 +1,8 @@
 # whetstone
 
-Whetstone turns Python files you already have into short bug-spotting drills. It changes one comparison or boolean at a time, then asks you to find the line.
+I’m building Whetstone to turn code I already have into short practice drills. It changes one comparison or boolean at a time, then asks me to find the line.
 
-The app is still early. Right now it runs in the terminal, works with Python files, and saves your results locally. It never runs the code you give it.
+The app is still early. For now, I run it in the terminal on Python files. It keeps my results locally and never runs the code I give it.
 
 ## get started
 
@@ -11,16 +11,14 @@ python -m pip install -e .
 whetstone path/to/file.py
 ```
 
-You can also point Whetstone at a folder:
+I can also point it at a folder:
 
 ```sh
 whetstone path/to/project
 ```
 
-Whetstone picks usable Python files from the folder and gives you five rounds by default. See [the CLI guide](docs/cli.md) for commands and options.
+Whetstone gives me five rounds by default. The [CLI guide](docs/cli.md) has the commands and options. The [app guide](docs/app.md) explains how it’s put together and what I still need to build.
 
-## project docs
+## project notes
 
-- [cli.md](docs/cli.md): install, run, and use the terminal app
-- [app.md](docs/app.md): how the app is put together, what it does, and what still needs work
-- [WORK_LOG.md](docs/WORK_LOG.md): the running record of decisions and changes
+I keep the running record of decisions and changes in the [work log](docs/WORK_LOG.md).
