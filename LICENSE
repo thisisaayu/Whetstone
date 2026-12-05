@@ -1,0 +1,35 @@
+Whetstone License
+
+Copyright (c) 2026 thisisaayu (https://github.com/thisisaayu)
+
+Permission is granted, free of charge, to anyone who obtains a copy of this
+software and its documentation (the "Software") to use, copy, modify, merge,
+publish, distribute, sublicense, and build on the Software, including in their
+own projects and including commercial projects, under these conditions:
+
+1. Credit. Any copy or substantial portion of the Software, and any project
+   that includes or is derived from it, must give clear credit to the original
+   author, thisisaayu, with a link to the original repository
+   (https://github.com/thisisaayu/Whetstone). The credit must appear in the
+   project's README or documentation, or on a credits or about screen if the
+   project has one.
+
+2. Keep this notice. This license and the copyright notice above must be
+   included in all copies or substantial portions of the Software.
+
+3. No implied endorsement. You may not suggest that the original author
+   endorses you or your project without written permission.
+
+4. Your own work. Code you add on top of the Software is yours, and you may
+   license it however you like, but the credit in condition 1 must stay.
+
+If you break these conditions, your permission to use the Software ends
+automatically. It is restored if you fix the problem, for example by adding
+the missing credit.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
