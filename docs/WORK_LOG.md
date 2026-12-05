@@ -4,7 +4,7 @@ I use this page to keep track of what I’ve decided, built, and still need to d
 
 ## where I am now
 
-I have an early Python terminal app. I can point it at a `.py` file or folder and get up to five rounds of planted changes. Whetstone asks me to spot each changed line, shows the original and changed code, and saves my score locally if I leave history on.
+I released Whetstone Alpha-0.1 on December 5, 2026. It’s an early Python terminal app. I can point it at a `.py` file or folder and get up to five rounds of planted changes. Whetstone asks me to spot each changed line, shows the original and changed code, and saves my score locally if I leave history on.
 
 This is a start, not a finished app. I haven’t run it or its tests yet. There’s no desktop app or website.
 
@@ -64,6 +64,12 @@ I’m using these for reference, not copying their designs. The checklist and vi
 - Kept this file as the running work log.
 - Rewrote the docs in first person, as if I’m writing them myself.
 - Removed third-person references and rewrote the README, CLI guide, app guide, and this log to use my voice throughout.
+
+### December 5, 2026: Alpha-0.1 released
+
+- Released Whetstone Alpha-0.1.
+- Updated the README and this work log with the release date.
+- Added a release heading near the top of the README so the date is easy to spot.
 
 ## how a round works
 
