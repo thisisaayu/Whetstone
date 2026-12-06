@@ -4,7 +4,7 @@ I use this page to keep track of what I’ve decided, what I’ve built, and wha
 
 ## where I am now
 
-I released Whetstone Alpha-0.1 on December 5, 2026. It’s an early Python terminal app. You can point it at a `.py` file or folder and get up to five rounds of planted changes. Whetstone asks you to spot each changed line, then shows you the original and changed code. It saves your score locally unless you turn history off.
+I released Whetstone Alpha-0.2 on December 6, 2026. It’s an early Python terminal app. You can point it at a `.py` file or folder, choose a file to practice, and get up to five rounds of planted changes. Whetstone asks you to spot each changed line and enter a fix. It can check that fix against the original or run a test command against a temporary copy. Local history tracks catches and misses by change type.
 
 Whetstone is still an early app. I’ve added file selection, context-limited changes, fix entry, optional test grading, and progress by change type. I’ve run the terminal app, but I haven’t run automated tests or made a separate app or website.
 
@@ -82,6 +82,12 @@ I’m using these for reference, not copying their designs. I keep the checklist
 - I released Whetstone Alpha-0.1.
 - I updated the README and this work log with the release date.
 - I added a release heading near the top of the README so the date is easy to spot.
+
+### December 6, 2026: Alpha-0.2 released
+
+- I released Whetstone Alpha-0.2 with folder file selection, context-limited changes, fix entry, optional test-command grading, and caught/missed history by change type.
+- I updated the README and work log to describe the release and its current limits.
+- I set the package and CLI version to `0.2.0`.
 
 ## how a round works
 
