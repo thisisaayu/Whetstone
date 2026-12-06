@@ -11,18 +11,19 @@ I’m starting with planted mistakes in Python files in the terminal. I also wan
 ## how a session works today
 
 1. I point Whetstone at a Python file or folder.
-2. Whetstone looks for comparison and boolean tokens it knows how to change.
+2. Whetstone parses the file and looks for supported comparisons and boolean values inside conditions.
 3. It picks a target line and changes one token in a copy held in memory.
 4. It prints the changed source with line numbers.
 5. I enter the line I think changed.
-6. I see the answer, and Whetstone saves my result locally unless I turn history off.
+6. I enter a corrected line, or skip the fix. Whetstone checks it against the original line or, if I provide a test command, runs my tests against a temporary copy of the project. It then shows me the original and changed lines.
+7. Whetstone saves my result locally unless I turn history off, including the change type and whether I caught or fixed it.
 
-Whetstone doesn’t write to my original file or run it.
+Whetstone doesn’t write to my original file or run it. When I provide a test command, it runs against a temporary project copy.
 
 ## how I’ve put it together
 
 - I use Python 3.10 or newer.
-- I use Python’s `tokenize` module to find supported tokens without changing strings or comments.
+- I use the `ast` module to find comparisons and boolean values inside conditions. Python’s `tokenize` module keeps changes away from strings and comments.
 - I use the standard library’s `argparse` module to handle commands and options.
 - I use the standard library’s `sqlite3` module to store my score history.
 - I don’t have any runtime package dependencies.
@@ -38,15 +39,12 @@ I keep the references and design notes in [the work log](WORK_LOG.md).
 
 ## where I am now
 
-I’m still at the start, and Whetstone isn’t finished. It has multi-round sessions, basic token changes, line-based scoring, and local history. I haven’t run the app or its tests yet, and I haven’t made a desktop app or website.
+Whetstone is still an early app, not a finished product. It has multi-round sessions, context-limited comparison changes, file selection, fix entry, optional test-command grading, line-based scoring, and local history grouped by change type. I’ve run the terminal app, but I haven’t run automated tests. There’s no interface beyond the current terminal flow or a website.
 
-The current grader can tell whether I spotted the changed line, but it can’t tell whether I understand the code or can repair it. Whetstone picks token changes based on syntax, not context. I haven’t added a file picker, test-based grading, editor integration, or desktop app yet.
+The current grader can tell whether I spotted the changed line. Without a test command, it checks my fix against the original line; with one, it runs the tests against a temporary project copy. That still doesn’t prove I understand the code. I haven’t added editor integration or writing drills yet.
 
 ## what I want to build next
 
-- I want the changes to fit their code context.
-- I want to choose a file from a folder instead of having Whetstone pick one at random.
-- I want to repair the code and use its existing tests to check my answer.
-- I want to see which kinds of changes I tend to miss.
-- I’ll consider a separate desktop app after the terminal practice loop feels solid.
+- I want to make the drill flow and mutation choices more useful.
+- I want to improve how I review my history and progress.
 - I want to add writing drills and output prediction later.

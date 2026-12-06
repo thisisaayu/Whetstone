@@ -6,7 +6,7 @@ I use this page to keep track of what I’ve decided, what I’ve built, and wha
 
 I released Whetstone Alpha-0.1 on December 5, 2026. It’s an early Python terminal app. You can point it at a `.py` file or folder and get up to five rounds of planted changes. Whetstone asks you to spot each changed line, then shows you the original and changed code. It saves your score locally unless you turn history off.
 
-I’m at the beginning, and Whetstone isn’t finished. I haven’t run it or its tests yet, and I haven’t made a desktop app or website.
+Whetstone is still an early app. I’ve added file selection, context-limited changes, fix entry, optional test grading, and progress by change type. I’ve run the terminal app, but I haven’t run automated tests or made a separate app or website.
 
 ## the idea
 
@@ -22,7 +22,7 @@ I’m starting with planted changes in Python files in the terminal. My original
 
 - I’m keeping the first version local and small. It needs no external service or GPU.
 - Whetstone doesn’t run or change my original file.
-- The first score is based on whether I name the changed line. My own test suite isn’t used yet.
+- The original score was based on whether I named the changed line. I can now enter a fix and optionally use my test suite to grade it.
 - I want the screen to focus on the file, the drill, my answer, and the result.
 - I don’t want generic copy, repeated decoration, unsourced numbers, or visuals with no connection to Whetstone. One common design choice on its own is fine; a page full of choices without a reason feels interchangeable.
 - I don’t need a website right now.
@@ -50,10 +50,19 @@ I’m using these for reference, not copying their designs. I keep the checklist
 ### terminal improvements
 
 - I reformatted the CLI code and kept its names and docstring direct.
-- I added folder input. Whetstone skips common build and cache folders, then picks usable Python files at random.
+- I added folder input. Whetstone skips common build and cache folders, then lets me choose a usable Python file.
 - I set each round to change one target line, with five rounds by default. I can use `--rounds` to choose another count.
 - I made invalid line-number input ask again. Whetstone saves each finished round, then shows me a session score and time.
 - I made the history screen show a short error if it can’t read the database.
+
+### practice drill improvements
+
+- I added a file picker for folders with more than one usable Python file.
+- I used Python’s AST to limit planted changes to single comparisons and boolean values inside conditions.
+- I added a fix step after each round. Without a test command, Whetstone checks the corrected line against the original.
+- I added `--test-command` to run my project tests against a temporary copy with my correction applied.
+- I added equality, ordering, and boolean change types to saved history, with caught and missed totals for each type.
+- I kept the original project files out of the test run and added a 60-second test-command timeout.
 
 ### install scripts
 
@@ -76,7 +85,7 @@ I’m using these for reference, not copying their designs. I keep the checklist
 
 ## how a round works
 
-Whetstone finds supported tokens and groups them by line. It picks at most one change from each line in a session, prints a changed copy of the file with line numbers, then compares my answer with the line it changed. It shows me the original and changed line afterward.
+Whetstone finds supported changes inside conditions and groups them by line. It picks at most one change from each line in a session, prints a changed copy of the file with line numbers, and asks me to identify the changed line and enter a fix before showing me the original and changed lines.
 
 These are the changes Whetstone can make today:
 
@@ -93,28 +102,28 @@ These are the changes Whetstone can make today:
 
 ## what’s still missing
 
-- Whetstone picks a file at random when I give it a folder. I can’t choose from a file list yet.
-- Whetstone picks changes by token, not by whether they make sense in context.
-- The grader checks whether I named the right line. It doesn’t check whether I can fix the code or whether the fix passes my tests.
-- I don’t yet have a clear view of the kinds of changes I tend to miss.
-- I haven’t added editor integration, a desktop app, or writing drills.
-- I haven’t run the app or its tests.
+- Whetstone only handles Python files and supported comparisons or boolean values inside conditions.
+- Whetstone only runs my test suite when I provide a test command. Otherwise, it checks my fix against the original line.
+- I haven’t added editor integration or writing drills.
+- I’ve run the terminal app, but I haven’t run automated tests.
 
 ## what I want to work on next
 
-- I want to choose a file from a folder instead of getting one at random.
-- I want planted changes to make more sense in context.
-- I want to enter a fix and use the file’s tests to grade it.
-- I want to track the kinds of changes I catch and miss.
-- I’ll consider a desktop app after the terminal practice loop feels solid.
+- I want to improve the drill flow and make more kinds of changes useful.
+- I want to make my history and progress easier to review.
 - I want to add writing drills and output prediction later.
+
+## December 6, 2026: practice drill improvements
+
+- I added folder file selection, context-aware mutations, correction entry, optional test-command grading, and change-type history.
+- I updated the CLI and app guides to explain the new practice flow and its limits.
 
 ### documentation
 
 - I kept `README.md` short, as the project starting point.
 - I put terminal commands in [cli.md](cli.md).
 - I put the app purpose, implementation, and open work in [app.md](app.md).
-- I use this file as the running work log..
+- I use this file as the running work log.
 
 ### documentation updates
 
