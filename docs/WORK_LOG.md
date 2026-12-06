@@ -6,7 +6,7 @@ I use this page to keep track of what I’ve decided, what I’ve built, and wha
 
 I released Whetstone Alpha-0.2 on December 6, 2026. It’s an early Python terminal app. You can point it at a `.py` file or folder, choose a file to practice, and get up to five rounds of planted changes. Whetstone asks you to spot each changed line and enter a fix. It can check that fix against the original or run a test command against a temporary copy. Local history tracks catches and misses by change type.
 
-Whetstone is still an early app. I’ve added file selection, context-limited changes, fix entry, optional test grading, and progress by change type. I’ve run the terminal app, but I haven’t run automated tests or made a separate app or website.
+Whetstone is still an early app. The main features I planned for Alpha-0.2 are in place: file selection, context-limited changes, fix entry, optional test grading, and progress by change type. I’ve run the terminal app, but I haven’t run automated tests or made a separate app or website.
 
 ## the idea
 
@@ -115,9 +115,9 @@ These are the changes Whetstone can make today:
 
 ## what I want to work on next
 
-- I want to improve the drill flow and make more kinds of changes useful.
-- I want to make my history and progress easier to review.
-- I want to add writing drills and output prediction later.
+I’m close to finishing the current Alpha-0.2 plans. Before I set the next release scope, I want to review the current drill flow and decide what needs attention first.
+
+I’m considering broader language support and a full-screen terminal interface. I’ve kept those ideas in local notes under `ideas/`, which is gitignored, so they are not part of the public roadmap or a promise for the next release. Writing drills, rebuild-from-memory drills, and output prediction are also future directions; I haven’t set their order or release dates.
 
 ## December 6, 2026: practice drill improvements
 
